@@ -1,0 +1,13 @@
+name: Fixture mismatch or bug
+description: A fixture does not fail the rule the manifest says, or fails more than one rule.
+labels: ["bug"]
+body:
+  - type: input
+    id: fixture
+    attributes: {label: Fixture path}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: What your validator reported (rule IDs, validator name and version, PINT AE release)
+    validations: {required: true}
