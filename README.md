@@ -23,6 +23,8 @@ the headline number and it will move. Valid bases cover standard-rated, zero-rat
 out-of-scope invoices, credit notes, and common optional groups (allowance/charge,
 prepayment, period, references, delivery).
 
+Per-rule pages (rule ID → failing fixtures): [docs/INDEX.md](docs/INDEX.md).
+
 ## How it was verified
 Every fixture was run through the **official** PINT AE Schematron (compiled XSLT from the
 Peppol documentation site) with Saxon-HE, and must fail exactly its expected rule and no
