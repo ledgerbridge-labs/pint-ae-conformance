@@ -23,6 +23,8 @@ the headline number and it will move. Valid bases cover standard-rated, zero-rat
 out-of-scope invoices, credit notes, and common optional groups (allowance/charge,
 prepayment, period, references, delivery).
 
+Test your own validator in one command: [docs/HOW-TO-TEST-YOUR-VALIDATOR.md](docs/HOW-TO-TEST-YOUR-VALIDATOR.md) (`tools/conformance_check.py`).
+
 Per-rule pages (rule ID → failing fixtures): [docs/INDEX.md](docs/INDEX.md).
 
 Other markets: [Malaysia](markets/my/README.md) (134 fixtures, 72 rules), [Japan](markets/jp/README.md) (74, 74), [Singapore](markets/sg/README.md) (147, 78).
