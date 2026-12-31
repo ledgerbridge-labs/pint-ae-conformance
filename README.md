@@ -25,6 +25,8 @@ prepayment, period, references, delivery).
 
 Per-rule pages (rule ID → failing fixtures): [docs/INDEX.md](docs/INDEX.md).
 
+Other markets: [Malaysia PINT MY corpus](markets/my/README.md) (134 fixtures, 72 rules).
+
 ## How it was verified
 Every fixture was run through the **official** PINT AE Schematron (compiled XSLT from the
 Peppol documentation site) with Saxon-HE, and must fail exactly its expected rule and no

@@ -3,8 +3,9 @@
 # applies one-element mutations (negatives/mutate.py), validates every mutant with the
 # official Schematron (Saxon), keeps only mutants that fail EXACTLY ONE rule, and writes
 # a manifest (fixture -> rule id -> mutation). Official files are downloaded at run time
-# and never stored. Usage: negatives/build.sh OUTDIR   (OUTDIR gets fixtures/ + manifest.tsv)
+# and never stored. Usage: [MARKET=ae|my] negatives/build.sh OUTDIR   (OUTDIR gets fixtures/ + manifest.tsv)
 set -euo pipefail
+MARKET=${MARKET:-ae}
 OUT=$(mkdir -p "${1:?outdir}" && cd "$1" && pwd); HERE=$(cd "$(dirname "$0")" && pwd)
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; M=https://repo1.maven.org/maven2
 get() { for i in 1 2 3 4 5; do curl -sSfL -o "$2" "$1" && return 0; sleep $((i*i*3)); done; echo "download failed: $1" >&2; return 1; }
@@ -12,11 +13,12 @@ get $M/net/sf/saxon/Saxon-HE/12.5/Saxon-HE-12.5.jar "$W/saxon.jar"; get $M/net/s
 echo "$(cat "$W/s.sha1")  $W/saxon.jar" | sha1sum -c - >/dev/null
 get $M/org/xmlresolver/xmlresolver/5.2.2/xmlresolver-5.2.2.jar "$W/xr.jar"; get $M/org/xmlresolver/xmlresolver/5.2.2/xmlresolver-5.2.2.jar.sha1 "$W/x.sha1"
 echo "$(cat "$W/x.sha1")  $W/xr.jar" | sha1sum -c - >/dev/null
-get https://docs.peppol.eu/poac/ae/pint-ae/resources.zip "$W/r.zip"; unzip -q "$W/r.zip" -d "$W/res"
+get https://docs.peppol.eu/poac/$MARKET/pint-$MARKET/resources.zip "$W/r.zip"; unzip -q "$W/r.zip" -d "$W/res"
 CP="$W/saxon.jar:$W/xr.jar"
 mkdir -p "$W/base/inv" "$W/base/cn"
 for c in "$HERE"/../prototype/sample*.csv; do
   b=$(basename "$c" .csv); python3 -I "$HERE/../prototype/csv2pint.py" "$c" > "$W/base/$b.xml"
+  if [ "$MARKET" != ae ]; then python3 -I "$HERE/../prototype/market.py" "$MARKET" "$W/base/$b.xml" > "$W/base/$b.m" && mv "$W/base/$b.m" "$W/base/$b.xml"; fi
   if grep -q '<CreditNote' "$W/base/$b.xml"; then mv "$W/base/$b.xml" "$W/base/cn/"; else mv "$W/base/$b.xml" "$W/base/inv/"; fi
 done
 rm -rf "$OUT/fixtures"; mkdir -p "$OUT/fixtures"
