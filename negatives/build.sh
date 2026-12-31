@@ -3,7 +3,7 @@
 # applies one-element mutations (negatives/mutate.py), validates every mutant with the
 # official Schematron (Saxon), keeps only mutants that fail EXACTLY ONE rule, and writes
 # a manifest (fixture -> rule id -> mutation). Official files are downloaded at run time
-# and never stored. Usage: [MARKET=ae|my] negatives/build.sh OUTDIR   (OUTDIR gets fixtures/ + manifest.tsv)
+# and never stored. Usage: [MARKET=ae|my|jp|sg] negatives/build.sh OUTDIR   (OUTDIR gets fixtures/ + manifest.tsv)
 set -euo pipefail
 MARKET=${MARKET:-ae}
 OUT=$(mkdir -p "${1:?outdir}" && cd "$1" && pwd); HERE=$(cd "$(dirname "$0")" && pwd)
