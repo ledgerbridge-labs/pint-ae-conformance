@@ -27,7 +27,7 @@ Test your own validator in one command: [docs/HOW-TO-TEST-YOUR-VALIDATOR.md](doc
 
 Per-rule pages (rule ID → failing fixtures): [docs/INDEX.md](docs/INDEX.md).
 
-Other markets: [Malaysia](markets/my/README.md) (134 fixtures, 72 rules), [Japan](markets/jp/README.md) (74, 74), [Singapore](markets/sg/README.md) (147, 78).
+Other markets: [Malaysia](markets/my/README.md) (143 fixtures, 78 rules), [Japan](markets/jp/README.md) (74, 74), [Singapore](markets/sg/README.md) (147, 78).
 
 ## How it was verified
 Every fixture was run through the **official** PINT AE Schematron (compiled XSLT from the

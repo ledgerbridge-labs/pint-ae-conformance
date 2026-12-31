@@ -1,6 +1,6 @@
-# Covered PINT MY rules (Malaysia e-invoicing)
+# Covered PINT MY rules (Malaysia)
 
-72 rule IDs have an isolated invalid fixture (134 fixtures).
+78 rule IDs have an isolated invalid fixture (143 fixtures).
 
 | Rule | Fixtures |
 |---|---|
@@ -12,9 +12,15 @@
 | [`aligned-ibrp-e-05`](rules/aligned-ibrp-e-05.md) | 1 |
 | [`aligned-ibrp-e-08`](rules/aligned-ibrp-e-08.md) | 1 |
 | [`aligned-ibrp-e-09`](rules/aligned-ibrp-e-09.md) | 1 |
+| [`aligned-ibrp-hvg-08`](rules/aligned-ibrp-hvg-08.md) | 2 |
+| [`aligned-ibrp-hvg-09`](rules/aligned-ibrp-hvg-09.md) | 1 |
+| [`aligned-ibrp-lvg-08`](rules/aligned-ibrp-lvg-08.md) | 2 |
+| [`aligned-ibrp-lvg-09`](rules/aligned-ibrp-lvg-09.md) | 1 |
 | [`aligned-ibrp-o-09`](rules/aligned-ibrp-o-09.md) | 2 |
 | [`aligned-ibrp-sa-08`](rules/aligned-ibrp-sa-08.md) | 2 |
 | [`aligned-ibrp-sa-09`](rules/aligned-ibrp-sa-09.md) | 1 |
+| [`aligned-ibrp-se-08`](rules/aligned-ibrp-se-08.md) | 2 |
+| [`aligned-ibrp-se-09`](rules/aligned-ibrp-se-09.md) | 1 |
 | [`ibr-002`](rules/ibr-002.md) | 2 |
 | [`ibr-003`](rules/ibr-003.md) | 2 |
 | [`ibr-004`](rules/ibr-004.md) | 2 |

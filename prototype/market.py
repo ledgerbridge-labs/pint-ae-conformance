@@ -4,6 +4,7 @@ edits on OUR generator's output; the result is only trusted after the official r
 Usage: market.py MARKET in.xml > out.xml"""
 import re, sys
 m, src = sys.argv[1], open(sys.argv[2], encoding="utf-8").read()
+VAR = sys.argv[3] if len(sys.argv) > 3 else ""   # optional tax-category variant, e.g. SA=SE (applied after the market adaptation)
 AE = "urn:peppol:pint:billing-1@ae-1"
 if m not in ("my", "jp", "sg"): raise SystemExit("market must be my or jp")
 x = src.replace(AE, f"urn:peppol:pint:billing-1@{m}-1")
@@ -51,4 +52,9 @@ if m == "sg":
     x = re.sub(r"(\t<cac:ProjectReference>|\t<cac:AccountingSupplierParty>)", lambda mm: refs + mm.group(1), x, count=1)
     if "<cbc:BuyerReference>" not in x and "<cac:OrderReference>" not in x:
         x = re.sub(r"(</cbc:TaxCurrencyCode>)", r"\1\n\t<cbc:BuyerReference>BR-0001</cbc:BuyerReference>", x, count=1)
+if VAR:
+    old, new = VAR.split("=")
+    x = x.replace(f"<cbc:ID>{old}</cbc:ID>", f"<cbc:ID>{new}</cbc:ID>")
+    if new in ("TTX", "O"):   # categories that carry no rate
+        x = re.sub(rf"(<cbc:ID>{new}</cbc:ID>)\s*<cbc:Percent>[^<]*</cbc:Percent>", r"\1", x)
 sys.stdout.write(x)

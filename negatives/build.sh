@@ -18,8 +18,20 @@ CP="$W/saxon.jar:$W/xr.jar"
 mkdir -p "$W/base/inv" "$W/base/cn"
 for c in "$HERE"/../prototype/sample*.csv; do
   b=$(basename "$c" .csv); python3 -I "$HERE/../prototype/csv2pint.py" "$c" > "$W/base/$b.xml"
-  if [ "$MARKET" != ae ]; then python3 -I "$HERE/../prototype/market.py" "$MARKET" "$W/base/$b.xml" > "$W/base/$b.m" && mv "$W/base/$b.m" "$W/base/$b.xml"; fi
-  if grep -q '<CreditNote' "$W/base/$b.xml"; then mv "$W/base/$b.xml" "$W/base/cn/"; else mv "$W/base/$b.xml" "$W/base/inv/"; fi
+  if [ "$MARKET" != ae ]; then cp "$W/base/$b.xml" "$W/base/$b.ae"; python3 -I "$HERE/../prototype/market.py" "$MARKET" "$W/base/$b.ae" > "$W/base/$b.xml"
+    # tax-category variants of the adapted base: kept only if the official rules accept them (valid bases only)
+    for v in ${VARIANTS:-}; do
+      python3 -I "$HERE/../prototype/market.py" "$MARKET" "$W/base/$b.ae" "$v" > "$W/vt.xml"; okv=1
+      R=trn-invoice; grep -q '<CreditNote' "$W/vt.xml" && R=trn-creditnote
+      for x in PINT-UBL-validation-preprocessed PINT-jurisdiction-aligned-rules; do
+        java -cp "$W/saxon.jar:$W/xr.jar" net.sf.saxon.Transform -s:"$W/vt.xml" -xsl:"$W/res/$R/schematron/$x.xslt" -o:"$W/vt.svrl" 2>/dev/null || okv=0
+        grep -q '<svrl:failed-assert' "$W/vt.svrl" && okv=0
+      done
+      if [ "$okv" = 1 ] && ! cmp -s "$W/vt.xml" "$W/base/$b.xml"; then cp "$W/vt.xml" "$W/base/$b-${v/=/_}.xml"; fi
+    done
+  fi
+  for f in "$W"/base/$b.xml "$W"/base/$b-*.xml; do [ -f "$f" ] || continue
+    if grep -q '<CreditNote' "$f"; then mv "$f" "$W/base/cn/"; else mv "$f" "$W/base/inv/"; fi; done
 done
 rm -rf "$OUT/fixtures"; mkdir -p "$OUT/fixtures"
 for kind in inv:trn-invoice cn:trn-creditnote; do
